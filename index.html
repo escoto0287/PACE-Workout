@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#10151e" />
+<meta name="theme-color" content="#0c1015" />
 <meta name="description" content="Build custom workout circuits with reps, timed intervals, and automatic rest. Five workout methods in one offline app." />
 <title>PACE — Workout Studio</title>
 <link rel="manifest" href="./manifest.webmanifest" />
@@ -41,44 +41,27 @@ main{max-width:850px;padding:16px 18px 128px}.topbar{margin:0 0 17px}.version{fo
 .pwa-prompt-button{white-space:nowrap;min-height:37px}
 @media(max-width:420px){#install-prompt,#update-prompt{padding:9px 10px}.pwa-prompt-text strong{font-size:12px}}
 </style>
-<style id="pace-guidance-styles">
-.guidance-now{margin:15px 0 10px;display:grid;grid-template-columns:112px 1fr;align-items:center;gap:13px;padding:12px;background:#111b24;border:1px solid #364756;border-radius:16px;text-align:left}
-.guidance-art{width:112px;height:110px;border-radius:13px;overflow:hidden;background:#20303b;display:grid;place-items:center}
-.guidance-art svg{width:100%;height:100%}.guidance-copy{min-width:0}.guidance-overline{color:#c8ff69;font-size:10px;letter-spacing:.1em;font-weight:850;text-transform:uppercase}.guidance-title{font-size:15px;font-weight:850;margin:4px 0}.guidance-cue{font-size:12px;color:#d2dce7;line-height:1.45}.guidance-gear{font-size:11px;color:#a9bac8;margin-top:6px}
-.guidance-metrics{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.guidance-metrics span{font-size:11px;font-weight:800;background:#24323e;border:1px solid #415464;padding:5px 9px;border-radius:999px}
-.guidance-lookahead{margin-top:15px;border:1px solid #354756;background:#111a23;border-radius:16px;padding:12px;text-align:left}.guidance-lookahead h3{font-size:11px;color:#b4c3d3;letter-spacing:.1em;margin:0 0 10px}.guidance-future{display:grid;grid-template-columns:57px minmax(0,1fr);align-items:center;gap:10px;padding:8px 0;border-top:1px solid #2b3b49}.guidance-future:first-of-type{border:0}.guidance-future svg{width:57px;height:55px;background:#20303b;border-radius:10px}.guidance-future strong{display:block;font-size:13px;color:#f5f7f9}.guidance-future small{display:block;font-size:11px;color:#aab9c7;margin-top:3px}.guidance-future .future-label{font-size:10px;color:#c8ff69;letter-spacing:.08em;font-weight:900}
-@media(min-width:620px){.guidance-now{grid-template-columns:148px 1fr}.guidance-art{width:148px;height:132px}}@media(max-width:380px){.guidance-now{grid-template-columns:94px 1fr}.guidance-art{width:94px;height:94px}}
-</style>
-<style id="pace-5-2-guidance">
-.guided-release-tag{background:#c8ff69;color:#102017;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:950;letter-spacing:.06em;margin:0 auto 10px;max-width:max-content}
-.guidance-metrics span{font-size:13px;line-height:1.2;padding:8px 11px;color:#f5ffe7;border-color:#709758;background:#253a2a}
-.guidance-metrics span:last-child{background:#c8ff69;color:#17250e;border-color:#c8ff69}
-.guidance-lookahead{border:2px solid #657f51}
-.guidance-lookahead h3{font-size:12px;color:#c8ff69}
-.guidance-future .future-label{font-size:12px}
-.guidance-future strong{font-size:15px}
-.guidance-now{border:2px solid #6d8a53}
-@media(max-width:530px){.run-card{padding:14px 12px 18px;border-radius:20px}.run-card h2{font-size:clamp(24px,7vw,34px);margin:10px 0 3px}.ring-wrap{height:226px;width:226px;margin:10px auto}.guidance-now{grid-template-columns:86px minmax(0,1fr);padding:9px;gap:10px;margin:10px 0}.guidance-art{width:86px;height:86px}.guidance-metrics{margin:8px 0}.guidance-metrics span{font-size:11px;padding:6px 9px}.guidance-lookahead{margin-top:8px}}
-</style>
+<link rel="stylesheet" href="./studio.css" />
+<script src="./movements.js"></script>
 </head>
 <body>
 <main>
-<header class="topbar"><div class="brand"><span class="logo" aria-hidden="true">↗</span><span>PACE<span style="color:var(--accent)">.</span></span><span class="version">STUDIO 5.2</span></div><div class="top-note">MOVE MORE · SCROLL LESS</div></header>
+<header class="topbar"><span class="pace-word">PACE</span><span class="studio-label">Workout Studio</span></header>
 <section id="builder-view">
   <div id="update-prompt" role="status"><div class="pwa-prompt-text"><strong>PACE update ready</strong><p>New version available; your saved workouts stay here.</p></div><button class="btn btn-primary btn-small pwa-prompt-button" id="apply-update">Update now</button></div>
   <div id="install-prompt"><div class="pwa-prompt-text"><strong>Install PACE on your phone</strong><p>Launch it from your home screen like an app.</p></div><button class="btn btn-primary btn-small pwa-prompt-button" id="install-app">Install</button></div>
-  <nav class="workspace-tabs" aria-label="Workout navigation" id="workspace-tabs"><button class="workspace-tab active" data-panel="workout" aria-current="page">⚡ My workout</button><button class="workspace-tab" data-panel="library">◫ Templates</button><button class="workspace-tab" data-panel="schedule">▦ Two-week plan</button></nav>
-  <div id="panel-workout" class="workspace-panel"><div id="pace-release-note" role="note" style="padding:12px 14px;margin:5px 0 15px;border:1px solid #739b53;border-radius:12px;background:#203226;font-size:12px;color:#e1f8ce"><strong style="font-size:13px">PACE 5.2 · GUIDED RUNNER + LONGER STRENGTH</strong><div>Open <b>Templates → Strength splits</b> and load a refreshed session to get the four-block strength + cardio format. Your saved plans stay unchanged.</div></div>
+  <nav class="workspace-tabs" aria-label="Workout navigation" id="workspace-tabs"><button class="workspace-tab active" data-panel="workout" aria-current="page">My workout</button><button class="workspace-tab" data-panel="library">Templates</button><button class="workspace-tab" data-panel="schedule">Two-week plan</button></nav>
+  <div id="panel-workout" class="workspace-panel">
     <div class="workout-hero">
-      <div class="overline">READY WHEN YOU ARE <span id="active-duration" class="duration-label"></span></div>
+      <div class="overline">TODAY’S SESSION <span id="active-duration" class="duration-label"></span></div>
       <input id="workout-name" class="workout-hero-title" maxlength="80" aria-label="Workout name" placeholder="Name your workout" />
       <div id="active-summary" class="active-summary">Your exercises, at a glance.</div>
-      <div class="hero-actions"><button class="btn btn-primary btn-small" id="quick-choose">↗ Choose template</button><button class="btn btn-small" id="save-plan">☆ Save routine</button><button class="btn btn-small" id="quick-rest">⚙ Rest & setup</button></div>
+      <div class="hero-actions"><button class="btn btn-primary btn-small" id="quick-guide">Form guide</button><button class="btn btn-small" id="save-plan">Save routine</button><button class="btn btn-small" id="quick-rest">Rest & setup</button></div>
     </div>
-    <div class="compact-head"><div><span class="eyebrow">THE LINEUP</span><h2>Training blocks <span id="block-count" class="muted-count"></span></h2></div><span class="tiny">Tap a block to edit</span></div>
+    <div class="compact-head"><div><h2>Training blocks <span id="block-count" class="muted-count"></span></h2></div><span class="tiny">Tap to edit</span></div>
     <div id="circuits" class="overview-list"></div>
     <div class="quick-add"><select id="new-mode" class="input" aria-label="Training method for new block"><option value="straight">Straight sets</option><option value="drop">Drop sets</option><option value="tabata">Tabata</option><option value="emom">EMOM</option><option value="amrap">AMRAP</option></select><button class="btn btn-primary" id="add-block">+ Add block</button></div>
-    <section class="mini-utilities"><details class="utility-details" id="session-settings"><summary>⚙ Default rest times & session setup <span>⌄</span></summary><div class="settings-grid">
+    <section class="mini-utilities"><details class="utility-details" id="session-settings"><summary>Rest times & session setup <span>⌄</span></summary><div class="settings-grid">
       <div class="field"><label for="default-work">New timed move (sec)</label><input class="input" id="default-work" type="number" min="1" max="3600"/></div>
       <div class="field"><label for="default-rest">Between exercises (sec)</label><input class="input" id="default-rest" type="number" min="0" max="3600"/></div>
       <div class="field"><label for="round-rest">Between rounds (sec)</label><input class="input" id="round-rest" type="number" min="0" max="3600"/></div>
@@ -117,19 +100,60 @@ main{max-width:850px;padding:16px 18px 128px}.topbar{margin:0 0 17px}.version{fo
   <header class="sheet-header"><div><div class="eyebrow">QUICK EDIT</div><h2 id="sheet-title">Block 01</h2></div><button class="btn btn-primary" id="close-editor">✓ Done</button></header>
   <div id="sheet-content" class="sheet-content"></div>
 </aside>
-<section id="run-view" class="hide" aria-live="off"><div class="hero-run"><div class="session-banner"><div><div class="small-heading" id="run-name">YOUR SESSION</div><strong id="run-position">Block 1</strong></div><button class="btn btn-ghost btn-small" id="leave-run">✕ End / Edit</button></div>
-<article class="run-card" id="run-card"><div class="guided-release-tag">PACE 5.2 · GUIDED WORKOUT</div><div class="phase-tag" id="phase-tag">WORK</div><h2 id="run-exercise">Pull-ups</h2><div class="run-subtitle" id="run-subtitle">Straight sets · Round 1</div>
-<div id="guidance-metrics" class="guidance-metrics" aria-label="Exercise position and target"></div>
-<div class="guidance-now" id="guidance-now"><div id="guidance-art" class="guidance-art"></div><div class="guidance-copy"><div class="guidance-overline">MOVEMENT GUIDE</div><div class="guidance-title" id="guidance-movement">Get ready</div><div class="guidance-cue" id="guidance-cue"></div><div class="guidance-gear" id="guidance-gear"></div></div></div>
-<div class="ring-wrap"><svg viewBox="0 0 240 240" role="img" aria-label="Timer progress"><circle class="ring-bg" cx="120" cy="120" r="105"/><circle id="timer-ring" class="ring-fg" cx="120" cy="120" r="105" stroke-dasharray="659.734" stroke-dashoffset="0"/></svg><div class="ring-middle"><span class="big-count" id="run-timer">12</span><span class="count-unit" id="run-unit">REPS</span><span class="secondary-clock" id="run-elapsed">0:00 elapsed</span></div></div>
-<div class="session-hint" id="session-hint">Tap once you've finished your repetitions.</div>
-<div class="next-strip"><div><div class="overline">UP NEXT</div><div class="next-name" id="next-name">Rest</div></div><div class="next-details" id="next-details">20s</div></div><div id="guidance-lookahead" class="guidance-lookahead" aria-label="Upcoming exercises"><h3>COMING UP · PREPARE YOUR EQUIPMENT</h3><div id="guidance-future-list"></div></div></article>
-<div class="run-buttons"><button class="btn" id="previous-step">← Back</button><button class="btn btn-primary" id="main-action">✓ Reps done</button><button class="btn" id="next-step">Skip →</button></div>
-<div class="progress-wrap"><div class="progress-meta"><span id="progress-steps">Block 1</span><span id="progress-clock">0:00 elapsed</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
-<div class="run-options"><button class="btn btn-small" id="pause-secondary">Ⅱ Pause clock</button><label class="toggle"><input type="checkbox" id="sound-toggle" checked/> Sound</label><label class="toggle"><input type="checkbox" id="vibrate-toggle"/> Vibration</label><span class="tiny">Browser must stay active for alerts</span></div></div></section>
+<section id="run-view" class="hide" aria-label="Workout player">
+  <div class="hero-run">
+    <div class="session-banner">
+      <span class="pace-word">PACE</span>
+      <div class="session-id"><div id="run-name"></div><strong id="run-position"></strong></div>
+      <button class="btn btn-small" id="leave-run">End</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-meta"><span id="progress-steps"></span><span id="progress-clock"></span></div>
+    </div>
+    <article class="run-card" id="run-card">
+      <div class="run-focus">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="ring-bg" cx="120" cy="120" r="105"/><circle id="timer-ring" class="ring-fg" cx="120" cy="120" r="105" stroke-dasharray="659.734" stroke-dashoffset="0"/></svg>
+          <div class="ring-middle" role="timer"><span class="big-count" id="run-timer"></span><span class="count-unit" id="run-unit"></span></div>
+        </div>
+        <div class="run-details">
+          <div class="phase-line"><span id="phase-tag"></span><span id="run-subtitle"></span></div>
+          <h2 id="run-exercise" aria-live="polite"></h2>
+          <div id="run-elapsed"></div>
+          <div id="session-hint"></div>
+        </div>
+      </div>
+      <div id="guidance-now"></div>
+      <div id="next-rest"></div>
+      <div id="guidance-future-list" aria-label="Upcoming exercises"></div>
+    </article>
+    <div class="run-options">
+      <label class="toggle"><input type="checkbox" id="sound-toggle" checked/> Sound</label>
+      <label class="toggle"><input type="checkbox" id="vibrate-toggle"/> Vibration</label>
+    </div>
+    <div class="run-buttons">
+      <button class="btn" id="previous-step">‹ Back</button>
+      <button class="btn btn-primary" id="main-action">Reps done</button>
+      <button class="btn" id="pause-secondary">Pause</button>
+      <button class="btn" id="next-step">Skip ›</button>
+    </div>
+  </div>
+</section>
+<dialog id="move-dialog" aria-labelledby="move-title">
+  <div class="guide-heading"><span class="eyebrow" id="guide-position"></span><button id="close-guide" class="btn btn-small" autofocus>Close</button></div>
+  <h2 id="move-title"></h2>
+  <div id="move-target"></div>
+  <div id="move-detail"></div>
+  <div class="guide-nav">
+    <button class="btn" id="guide-back" aria-label="Previous movement">‹</button>
+    <div id="guide-status"></div>
+    <button class="btn" id="guide-next" aria-label="Next movement">›</button>
+  </div>
+</dialog>
 <section id="finish-view" class="finish hide"><div class="finish-badge">✓</div><p class="eyebrow">SESSION COMPLETE</p><h1>That's a wrap.<br><span style="color:var(--accent)">Well done!</span></h1><p>Session finished. Review or reuse this plan any day.</p><div class="finish-stats"><div class="finish-stat"><strong id="finish-steps">0</strong><small>Scheduled steps completed</small></div><div class="finish-stat"><strong id="finish-time">0:00</strong><small>Session time</small></div><div class="finish-stat"><strong id="finish-amrap">0</strong><small>AMRAP full rounds</small></div></div><div class="controls" style="justify-content:center"><button class="btn btn-primary" id="restart-run">↺ Repeat workout</button><button class="btn" id="finish-edit">Edit my workout</button></div></section>
 </main>
-<div id="bottom-dock" class="bottom-dock"><div class="bottom-content"><div><strong id="dock-summary">Loading your session</strong><p id="dock-subsummary">Five training modes · fully customizable</p></div><button class="btn btn-primary start-btn" id="start-workout">▶ Start workout</button></div></div>
+<div id="bottom-dock" class="bottom-dock"><div class="bottom-content"><div><strong id="dock-summary">Loading your session</strong><p id="dock-subsummary">Five training modes · fully customizable</p></div><button class="btn btn-primary start-btn" id="start-workout">Start workout</button></div></div>
 <script>
 (()=>{
 'use strict';
@@ -245,8 +269,8 @@ function card(b,bi){let count='';if(b.mode==='straight')count=`${b.rounds} round
  ${head(b.mode)}${b.exercises.map((e,ei)=>exerciseMarkup(e,bi,ei,b.mode)).join('')}
  <div class="foot-actions"><button class="btn btn-small" data-action="add-exercise" data-bi="${bi}">+ Add exercise</button><span class="drag-notice">Use arrows to reorder</span></div></div>`}</article>`;}
 function summary(){let work=0;for(const b of workout.blocks){if(b.mode==='straight'||b.mode==='drop')work+=b.rounds*b.exercises.length;if(b.mode==='tabata')work+=b.intervals;if(b.mode==='emom')work+=b.minutes;if(b.mode==='amrap')work+=1;}
- $('dock-summary').textContent=`${workout.blocks.length} training blocks · ${work} scheduled steps`;
- const types=[...new Set(workout.blocks.map(b=>modes[b.mode]?.label).filter(Boolean))];$('dock-subsummary').textContent=types.join(' · ')||'Add your first training block';$('start-workout').disabled=!workout.blocks.some(b=>b.exercises.length);}
+ $('dock-summary').textContent=`${workout.blocks.length} blocks · ${work} steps`;
+ const types=[...new Set(workout.blocks.map(b=>modes[b.mode]?.label).filter(Boolean))];$('dock-subsummary').textContent=types.join(' · ')||'Add your first training block';$('quick-guide').disabled=$('start-workout').disabled=!workout.blocks.some(b=>b.exercises.length);}
 function render(){
  $('workout-name').value=workout.name;
  [['default-work','work'],['default-rest','rest'],['round-rest','roundRest'],['block-rest','blockRest'],['prep-seconds','prep']].forEach(([id,k])=>$(id).value=workout.settings[k]);
@@ -299,7 +323,7 @@ function chirp(hz=880,duration=.09){if(!workout.settings.sound)return;try{audioR
 function buzz(p){if(workout.settings.vibrate&&navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
 function initializeSub(){if(!run)return;const s=run.seq[run.index];run.emomFinished=false;if(s.kind==='amrap'){run.amrapMove=0;run.amrapStart=elapsed();run.amrapRounds=0;run.amrapCycles=0;run.amrapCount=0;run.amrapCycleOk=true;}run.lastCountdown='';}
 function begin(){const seq=compiled();if(!seq.some(s=>['work','emom','amrap'].includes(s.kind))){alert('Add at least one exercise first.');return;}if(seq.length>5000){alert('This plan has too many steps. Reduce the round count.');return;}
- audioReady();run={seq,index:0,playing:true,stepBefore:0,stepSince:stamp(),totalBefore:0,totalSince:stamp(),done:false,amrapGrandTotal:0,finishedSteps:0};initializeSub();beepKey='';$('builder-view').classList.add('hide');$('finish-view').classList.add('hide');$('run-view').classList.remove('hide');$('bottom-dock').classList.add('hide');$('sound-toggle').checked=workout.settings.sound;$('vibrate-toggle').checked=workout.settings.vibrate;window.scrollTo(0,0);draw();if(timer)clearInterval(timer);timer=setInterval(tick,100);wakeUp();}
+ audioReady();run={seq,totalSteps:seq.filter(x=>['work','emom','amrap'].includes(x.kind)).length,index:0,playing:true,stepBefore:0,stepSince:stamp(),totalBefore:0,totalSince:stamp(),done:false,amrapGrandTotal:0,finishedSteps:0};initializeSub();beepKey='';$('builder-view').classList.add('hide');$('finish-view').classList.add('hide');$('run-view').classList.remove('hide');$('bottom-dock').classList.add('hide');$('sound-toggle').checked=workout.settings.sound;$('vibrate-toggle').checked=workout.settings.vibrate;window.scrollTo(0,0);draw();if(timer)clearInterval(timer);timer=setInterval(tick,100);wakeUp();}
 function stepAdvance(over=0){if(!run||run.done)return;const s=run.seq[run.index];if(['work','emom','amrap'].includes(s.kind))run.finishedSteps++;if(s.kind==='amrap'){s.loggedRounds=run.amrapRounds;run.amrapGrandTotal+=s.loggedRounds;}
  run.index++;run.stepBefore=Math.max(0,over);run.stepSince=stamp();beepKey='';if(run.index>=run.seq.length){finish();return;}
  initializeSub();const x=run.seq[run.index];chirp(x.kind==='rest'?520:860,.1);buzz(x.kind==='rest'?60:[75,40,75]);draw();}
@@ -307,99 +331,178 @@ function completeAmrapMove(success=true){if(!run||run.done)return;const s=run.se
  if(success)run.amrapCount++;else run.amrapCycleOk=false;
  run.amrapMove++;if(run.amrapMove>=s.exercises.length){if(run.amrapCycleOk)run.amrapRounds++;run.amrapCycles++;run.amrapCycleOk=true;run.amrapMove=0;chirp(1060,.09);buzz(55);}else chirp(810,.08);
  run.amrapStart=elapsed();draw();}
-function finish(){if(!run)return;run.done=true;if(selectedScheduleSlot){checks[selectedScheduleSlot]=true;persistChecks();renderSchedule();} const time=totalElapsed();run.playing=false;clearInterval(timer);timer=null;wakeDown();chirp(1100,.2);$('run-view').classList.add('hide');$('finish-view').classList.remove('hide');$('finish-steps').textContent=run.finishedSteps;$('finish-time').textContent=fmt(time);$('finish-amrap').textContent=run.amrapGrandTotal;window.scrollTo(0,0);}
-function subName(s){if(!s)return 'Workout complete';if(s.kind==='prep')return 'Get ready';if(s.kind==='rest')return s.name;if(s.kind==='amrap')return s.exercises[0]?.name||'AMRAP';return s.name;}
-function subDetail(s){if(!s)return ' ';if(s.kind==='amrap')return fmt(s.duration*1000)+' cap';if(s.kind==='emom')return `${s.duration}s window`;if(s.kind==='work')return s.type==='reps'?s.target+' reps':s.target+' sec';return s.duration+' sec';}
+function finish(){if(!run)return;guideDialog.close();run.done=true;if(selectedScheduleSlot){checks[selectedScheduleSlot]=true;persistChecks();renderSchedule();} const time=totalElapsed();run.playing=false;clearInterval(timer);timer=null;wakeDown();chirp(1100,.2);$('run-view').classList.add('hide');$('finish-view').classList.remove('hide');$('finish-steps').textContent=run.finishedSteps;$('finish-time').textContent=fmt(time);$('finish-amrap').textContent=run.amrapGrandTotal;window.scrollTo(0,0);}
 function current(){return run?.seq[run.index];}
 
-// Visual movement guide. No network images: diagrams and cues work offline.
-const GUIDE_RULES=[
-[/pull.up|chin.up|dead hang|inverted row/i,['bar','Pull your chest toward the bar; lower under control.','Pull-up bar']],
-[/squat.*reach/i,['squat','Sit your hips back, then stand and reach overhead.','Bodyweight / floor space']],
-[/squat|lunge|split squat|step.up/i,['squat','Keep your knees tracking over your feet; move with control.','Open floor space']],
-[/plank|push.up|mountain climber|burpee/i,['floor','Brace your core and keep a stable shoulder position.','Floor / mat']],
-[/chest press|floor press|flye/i,['press','Keep wrists stacked over elbows; press smoothly.','Dumbbells / bench or floor']],
-[/row|pulldown|pull.apart/i,['pull','Pull elbows back without shrugging your shoulders.','Dumbbells / cable / band']],
-[/curl|tricep|extension|pushdown/i,['curl','Keep upper arms steady; control the lowering phase.','Dumbbells / band / cable']],
-[/shoulder press|lateral raise|front raise/i,['press','Stay tall and lift without arching your lower back.','Dumbbells / band']],
-[/deadlift|glute bridge|calf raise/i,['hinge','Move through the hips with a braced core.','Dumbbells / floor space']],
-[/jumping jack|high knee|fast feet|marching|running/i,['cardio','Stay light on your feet and find a sustainable rhythm.','Open floor space']]
-];
-function movementInfo(name){const found=GUIDE_RULES.find(rule=>rule[0].test(name||''));return found?found[1]:['neutral','Move deliberately and use a comfortable range of motion.','Check equipment before starting'];}
-function movementDiagram(name){
- const [pose]=movementInfo(name);
- const base='<circle cx="60" cy="19" r="9" fill="none" stroke="#c8ff69" stroke-width="4"/>';
- const paths={
- squat:'M60 29 L60 58 L43 75 L28 75 M60 58 L77 75 L92 75 M60 41 L42 30 M60 41 L78 30',
- floor:'M22 63 L47 55 L82 59 L103 67 M47 55 L46 76 M82 59 L82 80',
- bar:'M20 11 H100 M60 28 L60 56 L42 78 M60 56 L78 78 M60 37 L43 12 M60 37 L77 12',
- press:'M60 29 L60 62 L43 85 M60 62 L77 85 M60 41 L37 31 L37 9 M60 41 L83 31 L83 9',
- pull:'M60 29 L60 62 L43 84 M60 62 L77 84 M60 41 L37 51 L22 39 M60 41 L83 51 L98 39',
- curl:'M60 29 L60 62 L43 85 M60 62 L77 85 M60 39 L43 51 L37 34 M60 39 L77 51 L83 34',
- hinge:'M60 29 L72 54 L44 79 M72 54 L84 80 M65 39 L82 60',
- cardio:'M60 29 L60 57 L40 80 M60 57 L84 70 M60 40 L36 30 M60 40 L83 26',
- neutral:'M60 29 L60 62 L43 85 M60 62 L77 85 M60 40 L39 55 M60 40 L81 55'
- };
- const head=pose==='floor'?'<circle cx="15" cy="56" r="8" fill="none" stroke="#c8ff69" stroke-width="4"/>':base;
- return '<svg viewBox="0 0 120 100" role="img" aria-label="Simplified '+esc(name)+' movement illustration" xmlns="http://www.w3.org/2000/svg"><path d="M13 91 H107" stroke="#526875" stroke-width="2"/>'+head+'<path d="'+paths[pose]+'" fill="none" stroke="#c8ff69" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-}
-function exerciseSnapshot(s,amrapMove){
- if(!s)return null;
- if(s.kind==='amrap'){const e=s.exercises[amrapMove||0];return e?{name:e.name,target:e.type==='reps'?e.target+' reps':e.target+'s',type:e.type}:null;}
- if(s.kind==='work'||s.kind==='emom')return {name:s.name,target:s.kind==='emom'?(s.type==='reps'?s.target+' reps':s.target+'s'):(s.tabata?s.duration+'s work':s.type==='reps'?s.target+' reps':s.target+'s'),type:s.type};
- return null;
-}
-function upcomingExercises(s){
- const out=[];
- if(s.kind==='amrap'&&s.exercises.length){for(let offset=1;offset<=2;offset++){const idx=(run.amrapMove+offset)%s.exercises.length;out.push(exerciseSnapshot(s,idx));}}
- else {for(let i=run.index+1;i<run.seq.length&&out.length<2;i++){const next=exerciseSnapshot(run.seq[i]);if(next)out.push(next);}}
- return out;
-}
-function renderGuidance(s){
- const preparing=s.kind==='prep'||s.kind==='rest'||(s.kind==='emom'&&run.emomFinished);
- const waiting=upcomingExercises(s).filter(Boolean);
- const actual=preparing?waiting[0]:exerciseSnapshot(s,s.kind==='amrap'?run.amrapMove:0);
- const info=movementInfo(actual?.name||'');
- $('guidance-now').style.display=actual?'grid':'none';
- if(actual){$('guidance-art').innerHTML=movementDiagram(actual.name);$('guidance-movement').textContent=(preparing?'Prepare: ':'')+actual.name;$('guidance-cue').textContent=info[1];$('guidance-gear').textContent='Equipment: '+info[2];}
- const metrics=[];
- if(s.blockIndex!==undefined)metrics.push('Block '+(s.blockIndex+1)+'/'+s.blockTotal);
- if(s.roundTotal)metrics.push((s.kind==='emom'?'Interval ':s.method==='drop'?'Stage ':'Round ')+s.round+'/'+s.roundTotal);
- if(s.kind==='amrap'){metrics.push('AMRAP '+Math.ceil(s.duration/60)+' min');metrics.push(run.amrapRounds+' rounds finished');metrics.push('Move '+(run.amrapMove+1)+'/'+s.exercises.length);}
- if(actual)metrics.push('Target '+actual.target);
- $('guidance-metrics').innerHTML=metrics.map(x=>'<span>'+esc(x)+'</span>').join('');
- const upcoming=(preparing?waiting.slice(1):waiting);
- $('guidance-future-list').innerHTML=upcoming.map((e,i)=>{const eq=movementInfo(e.name)[2];return '<div class="guidance-future">'+movementDiagram(e.name)+'<div><span class="future-label">'+(i?'THEN':'UP NEXT')+'</span><strong>'+esc(e.name)+'</strong><small>'+esc(e.target)+' · '+esc(eq)+'</small></div></div>';}).join('')||'<div class="tiny">Final movement — finish strong.</div>';
+// The guide reads the compiled sequence. It never advances or pauses the timer.
+const guideDialog=$('move-dialog');
+let guideList=[], guideIndex=0, guideInRun=false;
+
+function snapshot(s,i=0) {
+  if(!s || !['work','emom','amrap'].includes(s.kind))return null;
+  const e=s.kind==='amrap'?s.exercises[i]:s;
+  if(!e)return null;
+  const target=e.type==='reps'?e.target+' reps':(s.kind==='emom'?Math.min(s.duration,e.target):e.target)+'s';
+  const number=s.kind==='emom'||s.tabata?'Interval':s.method==='drop'?'Stage':'Round';
+  const position=s.kind==='amrap'?'Move '+(i+1)+'/'+s.exercises.length:number+' '+s.round+'/'+s.roundTotal;
+  return {name:e.name, target:target+(s.load||''), info:PaceMoves.lookup(e.name,s.blockName),position,block:s};
 }
 
-function draw(){if(!run||run.done)return;const s=current();const isPrep=s.kind==='prep',isRest=s.kind==='rest',isEmom=s.kind==='emom',isAmrap=s.kind==='amrap',rep=s.kind==='work'&&s.type==='reps',nxt=run.seq[run.index+1];
- $('run-card').className='run-card'+(isRest?' rest':'')+(isPrep?' prep':'')+(isEmom?' emom':'')+(isAmrap?' amrap':'');
- $('run-name').textContent=(workout.name||'YOUR WORKOUT').toUpperCase();$('run-position').textContent=s.blockIndex===undefined?'Get ready':`Block ${s.blockIndex+1} of ${s.blockTotal} · ${modes[s.method].label}`;
- let name=subName(s),tag=isRest?'RECOVERY':isPrep?'GET READY':isEmom?'EMOM':isAmrap?'AMRAP':s.tabata?'TABATA':s.method==='drop'?'DROP SET':rep?'REP TARGET':'TIMED SET';
- let detail=s.blockName?`${s.blockName} · Stage ${s.round} of ${s.roundTotal}`:'Your workout begins soon';let hint='';
- if(isRest){detail=s.name;hint='Breathe, reset, and get ready for the next movement.';}
- else if(isEmom){detail=`${s.blockName} · Interval ${s.round} of ${s.roundTotal} · ${s.duration}s window`;hint=s.type==='reps'?`Complete ${s.target} reps. Tap done to rest for the remaining time.`:`Work for ${Math.min(s.target,s.duration)}s, then recover until the next interval.`;if(run.emomFinished){name='Recover until the next interval';tag='EMOM · REST';hint='You finished your target. Next interval still starts on schedule.';}}
- else if(isAmrap){const e=s.exercises[run.amrapMove];name=e.name||'Exercise';detail=`${s.blockName} · ${run.amrapRounds} full rounds · ${run.amrapCount} moves completed`;hint=e.type==='reps'?`${e.target} reps · Tap done to move to the next exercise.`:`${e.target}s exercise · Clock counts the overall time cap.`;}
- else if(rep){hint=`${s.target} reps${s.load||''} · Tap done whenever you finish.`;}
- else if(s.kind==='work'){hint=s.tabata?'Push through the interval. The timer controls your work/rest.':'The timer will advance automatically.';}
- $('phase-tag').textContent=tag;$('run-exercise').textContent=name;$('run-subtitle').textContent=detail;$('session-hint').textContent=hint;
- if(isAmrap&&s.exercises.length){const i=(run.amrapMove+1)%s.exercises.length;const e=s.exercises[i];$('next-name').textContent=e.name||'Exercise';$('next-details').textContent=e.type==='reps'?`${e.target} reps`:`${e.target} sec`;
- }else if(isEmom&&run.index+1<run.seq.length&&run.seq[run.index+1].kind==='emom'){$('next-name').textContent=subName(nxt);$('next-details').textContent=subDetail(nxt);}
- else {$('next-name').textContent=subName(nxt);$('next-details').textContent=subDetail(nxt);}
- renderGuidance(s);$('previous-step').disabled=run.index===0;updateClock();}
-function updateClock(){if(!run||run.done)return;const s=current(),t=elapsed(),duration=stepDuration(s),isAmrap=s.kind==='amrap',isEmom=s.kind==='emom',rep=s.kind==='work'&&s.type==='reps',isRepLike=rep||(isEmom&&s.type==='reps'&&!run.emomFinished)||(isAmrap&&s.exercises[run.amrapMove]?.type==='reps');
- let large='',unit='',small='',portion=0;
- if(isAmrap){const e=s.exercises[run.amrapMove];large=fmt(Math.max(0,duration-t)+999);unit='AMRAP TIME LEFT';small=`${e.type==='reps'?e.target+' reps':Math.max(0,Math.ceil((e.target*1000-(t-run.amrapStart))/1000))+'s for this move'} · ${run.amrapRounds} full rounds`;portion=duration?Math.max(0,(duration-t)/duration):0;}
- else if(isEmom){large=String(Math.ceil(Math.max(0,duration-t)/1000));unit=run.emomFinished?'SECONDS OF RECOVERY':`SECONDS IN THIS ${s.duration}S INTERVAL`;small=`Target: ${s.type==='reps'?s.target+' reps':Math.min(s.target,s.duration)+'s work'} · interval ${s.round}/${s.roundTotal}`;portion=duration?Math.max(0,(duration-t)/duration):0;}
- else if(rep){large=String(s.target);unit='REPS · TAP WHEN DONE';small=fmt(t)+' spent on this set';portion=.75;}
- else {large=String(Math.ceil(Math.max(0,duration-t)/1000));unit='SECONDS LEFT';small=s.kind==='rest'?'Recover and prepare':s.kind==='prep'?'Your first move is next':s.tabata?'Give it your best':'Work until the countdown ends';portion=duration?Math.max(0,(duration-t)/duration):0;}
- $('run-timer').textContent=large;$('run-unit').textContent=unit;$('run-elapsed').textContent=small;$('timer-ring').style.strokeDashoffset=String(659.734*(1-portion));
- let primary;if(!run.playing)primary='▶ Resume';else if(isAmrap)primary='✓ Move done';else if(isEmom&&s.type==='reps'&&!run.emomFinished)primary='✓ Reps done';else if(rep)primary='✓ Reps done';else primary='Ⅱ Pause';
- $('main-action').textContent=primary;$('main-action').setAttribute('aria-label',primary);$('pause-secondary').textContent=run.playing?'Ⅱ Pause clock':'▶ Resume clock';$('pause-secondary').classList.toggle('hide',!(isRepLike||isAmrap));
- const total=run.seq.filter(x=>['work','emom','amrap'].includes(x.kind)).length;
- $('progress-steps').textContent=`${run.finishedSteps} of ${total} planned steps`; $('progress-clock').textContent=fmt(totalElapsed())+' elapsed';
- let percent=(run.finishedSteps+(s.kind==='work'||isAmrap||isEmom?(duration?portion===0?1:1-portion:0):0))/Math.max(1,total)*100;if(rep)percent=run.finishedSteps/Math.max(1,total)*100;
- $('progress-fill').style.width=Math.max(0,Math.min(100,percent))+'%';
+function upcomingExercises(s) {
+  const out=[];
+  if(s.kind==='amrap'){
+    for(let k=1;k<=2;k++)out.push(snapshot(s,(run.amrapMove+k)%s.exercises.length));
+  }else{
+    for(let i=run.index+1;i<run.seq.length&&out.length<2;i++){
+      const next=run.seq[i];
+      if(next.kind==='amrap'){
+        for(let k=0;out.length<2;k++)out.push(snapshot(next,k%next.exercises.length));
+      }else if(next.kind==='work'||next.kind==='emom')out.push(snapshot(next));
+    }
+  }
+  return out;
+}
+
+function poseStrip(info) {
+  if(!info)return '<span class="no-guide">No illustration for this custom exercise</span>';
+  const figures=info.steps.map((label,i)=>
+    '<span class="pose">'+PaceMoves.diagram(info,i)+'<span>'+label+'</span></span>'
+  ).join('<span class="pose-arrow" aria-hidden="true">→</span>');
+  return '<span class="pose-strip">'+figures+'<svg class="enlarge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></span>';
+}
+function thumbnail(info) {
+  return info?'<span class="thumbnail">'+PaceMoves.diagram(info,Math.min(1,info.steps.length-1))+'</span>':'';
+}
+function guideContent(info){
+  return poseStrip(info)+(info?'<span class="form-cue">'+info.cue+'</span>':'');
+}
+function showPose(i) {
+  const info=guideList[guideIndex].info;
+  $('large-pose').innerHTML=PaceMoves.diagram(info,i);
+  $('move-detail').querySelectorAll('[data-pose]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(Number(button.dataset.pose)===i));
+  });
+}
+$('move-detail').onclick=event=>{
+  const button=event.target.closest('[data-pose]');
+  if(button)showPose(Number(button.dataset.pose));
+};
+function drawGuide(){
+  const item=guideList[guideIndex];
+  $('guide-position').textContent='Movement '+(guideIndex+1)+' of '+guideList.length;
+  $('move-title').textContent=item.name;
+  $('move-target').textContent=[item.target,item.info?.gear].filter(Boolean).join(' · ');
+  const info=item.info;
+  if(info){
+    const buttons=info.steps.map((label,i)=>'<button class="btn" data-pose="'+i+'">'+(i+1)+' · '+label+'</button>');
+    $('move-detail').innerHTML='<div id="large-pose" class="pose-strip"></div>'+
+      (buttons.length>1?'<div class="pose-controls">'+buttons.join('')+'</div>':'')+
+      '<div class="form-cue">'+info.cue+'</div>';
+    showPose(0);
+  }else $('move-detail').innerHTML=poseStrip(null);
+  $('guide-back').disabled=!guideIndex;
+  $('guide-next').disabled=guideIndex===guideList.length-1;
+  $('guide-status').textContent=guideInRun?(run.playing?$('progress-clock').textContent:'Paused'):item.position;
+  guideDialog.scrollTop=0;
+}
+function openGuide(i,inRun){
+  if(!guideList[i])return;
+  guideInRun=inRun;
+  guideIndex=i;
+  drawGuide();
+  guideDialog.showModal();
+}
+$('quick-guide').onclick=()=>{
+  guideList=workout.blocks.flatMap(b=>b.exercises.map(e=>({
+    name:e.name,info:PaceMoves.lookup(e.name,b.name),target:b.mode==='tabata'?b.work+'s':exerciseLabel(e,b),position:b.name
+  })));
+  openGuide(0,false);
+};
+$('run-card').addEventListener('click',ev=>{
+  const button=ev.target.closest('[data-guide]');
+  if(button)openGuide(Number(button.dataset.guide),true);
+});
+$('guide-back').onclick=()=>{if(guideIndex>0){guideIndex--;drawGuide();}};
+$('guide-next').onclick=()=>{if(guideIndex+1<guideList.length){guideIndex++;drawGuide();}};
+$('close-guide').onclick=()=>guideDialog.close();
+guideDialog.onclick=ev=>{
+  if(ev.target!==guideDialog)return;
+  const rect=guideDialog.getBoundingClientRect();
+  if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)guideDialog.close();
+};
+
+function draw(){
+  if(!run||run.done)return;
+  if(guideDialog.open)guideDialog.close();
+  const s=current(), rest=s.kind==='rest'||(s.kind==='emom'&&run.emomFinished);
+  const prep=s.kind==='prep', preparing=rest||prep;
+  const waiting=upcomingExercises(s);
+  const actual=preparing?waiting.shift():snapshot(s,run.amrapMove);
+  const next=run.seq[run.index+1];
+  guideList=[actual,...waiting].filter(Boolean);
+  $('run-card').className='run-card'+(rest?' rest':prep?' prep':'');
+  const block=preparing&&actual?actual.block:s;
+  $('run-position').textContent=(rest&&block.blockIndex!==s.blockIndex?'Next block ':'Block ')+(block.blockIndex+1)+' of '+block.blockTotal+' · '+modes[block.method].label;
+  $('run-name').textContent=block.blockName||workout.name;
+  $('phase-tag').textContent=prep?'Get ready':rest?'Recovery':s.tabata?'Tabata':s.kind==='emom'?'EMOM':
+    s.kind==='amrap'?'AMRAP':s.method==='drop'?'Drop set':s.type==='reps'?'Strength':'Timed set';
+  $('run-subtitle').textContent=actual?.position||'';
+  $('run-exercise').textContent=actual?.name||'Final recovery';
+  $('session-hint').textContent=actual?.info?.gear||'';
+  $('guidance-now').innerHTML=actual?.info?
+    '<button class="guide-button" data-guide="0" aria-label="View guide for '+esc(actual.name)+'. '+esc(actual.info.cue)+'">'+guideContent(actual.info)+'</button>':'';
+  $('next-rest').textContent=!preparing&&next?.kind==='rest'?
+    (s.kind==='amrap'?'After the block':'After this set')+' · '+next.duration+'s recovery':'';
+  $('guidance-future-list').innerHTML=waiting.map((e,i)=>
+    '<button class="future" data-guide="'+(i+1)+'">'+thumbnail(e.info)+
+    '<span class="future-text"><span class="future-label">'+(preparing?'After that':i?'Then':'Up next')+' · '+esc(e.position)+'</span>'+
+    '<strong>'+esc(e.name)+'</strong>'+(e.info?'<small>'+esc(e.info.gear)+'</small>':'')+'</span>'+
+    '<span class="future-target">'+esc(e.target)+'</span><span class="chevron" aria-hidden="true">›</span></button>'
+  ).join('') || '<div class="last-move">'+(actual?'Final exercise':'Workout nearly complete')+'</div>';
+  $('previous-step').disabled=run.index===0;
+  updateClock();
+}
+
+// Avoid recreating text nodes on each 100 ms timer tick.
+function setLabel(id,text){
+  const node=$(id);
+  if(node.textContent!==text)node.textContent=text;
+}
+function updateClock(){
+  if(!run||run.done)return;
+  const s=current(),t=elapsed(),duration=stepDuration(s);
+  const amrap=s.kind==='amrap',emom=s.kind==='emom',rep=s.kind==='work'&&s.type==='reps';
+  const timedRest=s.kind==='rest'||(emom&&run.emomFinished);
+  const canFinish=rep||(emom&&s.type==='reps'&&!run.emomFinished);
+  const left=duration?Math.max(0,duration-t):0, portion=duration?left/duration:1;
+  const target=guideList[0]?.target;
+  const large=rep?String(s.target):amrap?fmt(left+999):String(Math.ceil(left/1000));
+  const unit=rep?'Reps':amrap?'Time left':timedRest?'Rest · sec':'Sec left';
+  let small=target?'Up next · '+target:'';
+  if(amrap){
+    const e=s.exercises[run.amrapMove];
+    const remaining=Math.max(0,Math.ceil((e.target*1000-(t-run.amrapStart))/1000));
+    small=(e.type==='reps'?target:remaining+'s left in move')+' · Round '+(run.amrapCycles+1);
+  }else if(emom&&!timedRest){
+    small=s.type==='reps'?target+' · Tap when done':Math.max(0,Math.ceil(Math.min(s.target,s.duration)-t/1000))+'s work left';
+  }else if(rep)small=fmt(t)+' on set'+(s.load||'');
+  else if(s.kind==='work')small=s.tabata?'Work interval':'Timed exercise';
+  if($('run-timer').textContent!==large){
+    $('run-timer').textContent=large;
+    $('run-timer').dataset.digits=large.length;
+  }
+  setLabel('run-unit',run.playing?unit:'Paused');
+  setLabel('run-elapsed',small);
+  $('timer-ring').style.strokeDashoffset=String(659.734*(1-portion));
+  const primary=!run.playing?'Resume':amrap?'Move done':canFinish?'Reps done':'Pause';
+  setLabel('main-action',primary);
+  $('pause-secondary').classList.toggle('hide',!run.playing||!(canFinish||amrap));
+  setLabel('progress-steps',run.finishedSteps+' of '+run.totalSteps+' steps');
+  setLabel('progress-clock',fmt(totalElapsed())+' elapsed');
+  if(guideDialog.open&&guideInRun)setLabel('guide-status',run.playing?
+    (rep?$('progress-clock').textContent:large+' '+unit.toLowerCase()):'Paused');
+  const progress=run.finishedSteps+(['work','emom','amrap'].includes(s.kind)?1-portion:0);
+  $('progress-fill').style.width=Math.min(100,progress/run.totalSteps*100)+'%';
 }
 function tick(){if(!run||run.done||!run.playing)return;let loops=0;while(loops++<run.seq.length+10){const s=current(),t=elapsed(),duration=stepDuration(s);
  if(s.kind==='amrap'){
@@ -420,7 +523,7 @@ function leave(){if(!run)return;if(confirm('End your workout and return to the e
 $('start-workout').addEventListener('click',begin);$('main-action').addEventListener('click',primary);$('next-step').addEventListener('click',skip);$('previous-step').addEventListener('click',previous);$('pause-secondary').addEventListener('click',togglePause);$('leave-run').addEventListener('click',leave);$('restart-run').addEventListener('click',begin);$('finish-edit').addEventListener('click',()=>{run=null;$('finish-view').classList.add('hide');$('builder-view').classList.remove('hide');$('bottom-dock').classList.remove('hide');window.scrollTo(0,0);});
 $('sound-toggle').addEventListener('change',ev=>{workout.settings.sound=ev.target.checked;save();if(ev.target.checked)audioReady();});$('vibrate-toggle').addEventListener('change',ev=>{workout.settings.vibrate=ev.target.checked;save();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run?.playing){wakeUp();tick();}});
-document.addEventListener('keydown',ev=>{if(!run||run.done||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(ev.code==='Space'){ev.preventDefault();primary();}if(ev.code==='ArrowRight'){ev.preventDefault();skip();}});
+document.addEventListener('keydown',ev=>{if(!run||run.done||guideDialog.open||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(ev.code==='Space'&&document.activeElement?.tagName!=='BUTTON'){ev.preventDefault();primary();}if(ev.code==='ArrowRight'){ev.preventDefault();skip();}});
 
 // Template browser, local workout library, two-week progress and ChatGPT JSON handoff.
 let focus='full',week=1,previewId=null,selectedScheduleSlot=null;
@@ -459,17 +562,17 @@ $('copy-chat').addEventListener('click',async()=>{try{const msg=chatRequest();if
 $('toggle-chat-import').addEventListener('click',()=>$('chat-import-panel').classList.toggle('hide'));
 $('apply-chat-json').addEventListener('click',()=>{let raw=$('chat-json').value.trim();raw=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();try{const candidate=normalize(JSON.parse(raw));if(!candidate.blocks.length)throw Error('Missing blocks');const timed=templateSeconds(candidate);if(timed!==null&&timed>25*60&&/full.body/i.test(candidate.name))if(!confirm('This timed full-body plan exceeds 25 minutes. Import anyway?'))return;if(!confirm(`Apply “${candidate.name}” to your editor? Save your current plan first if needed.`))return;workout=candidate;selectedScheduleSlot=null;save();render();$('import-feedback').textContent='Updated plan applied successfully.';switchPanel('workout');}catch(e){$('import-feedback').textContent='Could not read a valid PACE workout JSON object: '+e.message;}});
 
-// Compact editor and navigation. The workout runner above is intentionally unchanged.
+// Compact editor and navigation.
 let workspacePanel='workout',editingBlock=null,editingExercise=null,pickerOpen=false,pickerReplace=null,pickerGroup='All',pickerTerm='';
 const CATALOG={Back:['Pull-ups','Lat pulldowns','Dumbbell rows','Bent-over rows','Band rows','Inverted rows','Dead hangs'],Chest:['Push-ups','Dumbbell chest press','Incline push-ups','Dumbbell flyes','Floor press'],Arms:['Biceps curls','Hammer curls','Concentration curls','Triceps extensions','Triceps pushdowns','Diamond push-ups'],Legs:['Air squats','Goblet squats','Reverse lunges','Walking lunges','Split squats','Glute bridges','Romanian deadlifts','Calf raises'],Shoulders:['Dumbbell shoulder press','Lateral raises','Front raises','Band pull-aparts'],Core:['Plank','Dead bug','Mountain climbers','Side plank','Hollow hold','Russian twists'],Cardio:['High knees','Jumping jacks','Burpees','Fast feet','Marching in place','Step-ups']};
 function switchPanel(id){workspacePanel=id;['workout','library','schedule'].forEach(v=>{$('panel-'+v).classList.toggle('hide',v!==id);const button=document.querySelector(`[data-panel="${v}"]`);button?.classList.toggle('active',v===id);button?.setAttribute('aria-current',v===id?'page':'false');});window.scrollTo({top:0,behavior:'instant'});}
 $('workspace-tabs').addEventListener('click',ev=>{const tab=ev.target.closest('[data-panel]');if(tab)switchPanel(tab.dataset.panel);});
-$('quick-choose').addEventListener('click',()=>switchPanel('library'));
+
 $('quick-rest').addEventListener('click',()=>{$('session-settings').open=true;$('session-settings').scrollIntoView({behavior:'smooth',block:'center'});});
 $('schedule-focus').addEventListener('click',ev=>{const b=ev.target.closest('[data-focus]');if(b){focus=b.dataset.focus;previewId=null;renderLibrary();}});
 function blockStats(b){if(b.mode==='straight')return `${b.rounds} rounds · ${b.exercises.length} moves`;if(b.mode==='drop')return `${b.rounds} drop stages · ${b.exercises.length} moves`;if(b.mode==='tabata')return `${b.intervals} × ${b.work}s / ${b.rest}s`;if(b.mode==='emom')return `${b.minutes} × ${b.window}s`;return `${clockString(b.duration)} cap · ${b.exercises.length} moves`;}
 function exerciseLabel(e,b){if(b.mode==='tabata')return '';if(b.mode==='drop')return e.repsPlan?e.repsPlan+' reps':'drop reps';return e.target+(e.type==='time'?'s':' reps');}
-function compactCard(b,bi){let name=b.exercises.map(e=>esc(e.name)+(b.mode==='tabata'?'':` ${esc(exerciseLabel(e,b))}`)).join(' · ');return `<article class="overview-block" data-block="${bi}"><button class="overview-click" data-edit-block="${bi}" aria-label="Edit ${esc(b.name)}"><span class="overview-index">${String(bi+1).padStart(2,'0')}</span><span class="overview-body"><div class="overview-title">${esc(b.name)}</div><div><span class="overview-mode">${esc(modes[b.mode].label)}</span><span class="overview-meta">${esc(blockStats(b))}</span></div><div class="overview-exercises">${name||'Add your first exercise'}</div></span></button><button class="btn btn-small overview-edit" data-edit-block="${bi}">Edit ↗</button></article>`;}
+function compactCard(b,bi){let name=b.exercises.map(e=>esc(e.name)+(b.mode==='tabata'?'':` ${esc(exerciseLabel(e,b))}`)).join(' · ');return `<article class="overview-block" data-block="${bi}"><button class="overview-click" data-edit-block="${bi}" aria-label="Edit ${esc(b.name)}">${thumbnail(PaceMoves.lookup(b.exercises[0]?.name,b.name))||'<span class="overview-index">'+String(bi+1).padStart(2,'0')+'</span>'}<span class="overview-body"><div class="overview-title">${esc(b.name)}</div><div><span class="overview-mode">${esc(modes[b.mode].label)}</span><span class="overview-meta">${esc(blockStats(b))}</span></div><div class="overview-exercises">${name||'Add your first exercise'}</div></span></button><button class="btn btn-small overview-edit" data-edit-block="${bi}" aria-label="Edit block ${bi+1}">›</button></article>`;}
 $('circuits').addEventListener('click',ev=>{const btn=ev.target.closest('[data-edit-block]');if(btn)openEditor(Number(btn.dataset.editBlock));});
 function openEditor(index){if(!workout.blocks[index])return;editingBlock=index;editingExercise=null;pickerOpen=false;pickerReplace=null;pickerTerm='';pickerGroup='All';$('edit-scrim').classList.remove('hide');$('edit-sheet').classList.remove('hide');$('edit-scrim').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';drawSheet();$('edit-sheet').focus();}
 function closeEditor(){editingBlock=null;$('edit-scrim').classList.add('hide');$('edit-sheet').classList.add('hide');$('edit-scrim').setAttribute('aria-hidden','true');document.body.style.overflow='';render();}
