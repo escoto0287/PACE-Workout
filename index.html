@@ -74,11 +74,20 @@ main{max-width:850px;padding:16px 18px 128px}.topbar{margin:0 0 17px}.version{fo
       <div class="controls coach-actions"><button class="btn btn-primary" id="copy-chat">Copy request + plan</button><button class="btn" id="toggle-chat-import">Paste updated JSON</button><span id="copy-feedback" class="tiny" role="status"></span></div>
       <div id="chat-import-panel" class="hide"><label class="tiny coach-label" for="chat-json">Paste your revised workout JSON</label><textarea id="chat-json" class="input coach-textarea" rows="5" placeholder='{"name":"Updated plan","settings":{...},"blocks":[...]}'></textarea><button class="btn btn-small btn-primary" id="apply-chat-json">Apply updated workout</button><span id="import-feedback" class="tiny" role="status"></span></div>
     </section></details>
-    <details class="utility-details"><summary>⇅ Backups & advanced tools <span>⌄</span></summary><div class="controls advanced-actions"><button class="btn btn-small" id="load-sample">Load mixed-method example</button><button class="btn btn-small" id="export-workout">↓ Export plan</button><button class="btn btn-small" id="import-workout">↑ Import plan</button><button class="btn btn-small" id="backup-everything">↓ Backup all data</button><button class="btn btn-small" id="restore-everything">↑ Restore backup</button><input type="file" id="restore-all-file" accept=".json,application/json" aria-label="Restore complete PACE backup" /><input type="file" id="import-file" accept=".json,application/json" aria-label="Import PACE workout file"/></div></details></section>
+    <details class="utility-details"><summary>⇅ Backups & advanced tools <span>⌄</span></summary><div class="controls advanced-actions"><button class="btn btn-small" id="load-sample">Load mixed-method example</button><button class="btn btn-small" id="export-workout">↓ Export plan</button><button class="btn btn-small" id="import-workout">↑ Import plan</button><button class="btn btn-small" id="backup-everything">↓ Backup all data</button><button class="btn btn-small" id="restore-everything">↑ Restore backup (replace all)</button><input type="file" id="restore-all-file" accept=".json,application/json" aria-label="Restore complete PACE backup" /><input type="file" id="import-file" accept=".json,application/json" aria-label="Import PACE workout file"/></div></details></section>
     <p class="app-footer">Workouts are saved on this device, not synced to a cloud account. Back them up before clearing browser data or changing phones. Keep PACE visible during workouts for reliable alerts.</p>
   </div>
   <div id="panel-library" class="workspace-panel hide">
-    <div class="page-heading"><p class="eyebrow">NO MORE BLANK-SLATE WORKOUTS</p><h1>Choose a workout.</h1><p>Pick a ready-made plan, then adjust a couple of targets in your workout editor.</p></div>
+    <section class="section-card" id="saved-plans-panel">
+      <h2>My saved routines</h2>
+      <div class="controls" style="margin:14px 0">
+        <button class="btn btn-primary btn-small" id="add-backup">Add from backup</button>
+        <button class="btn btn-small" id="saved-new">+ Save current</button>
+        <input type="file" id="add-backup-file" accept=".json,application/json" aria-label="Add routines from a PACE backup"/>
+      </div>
+      <p id="add-status" role="status" class="tiny">Add the active workout and saved routines from a backup. Your current workout and checkmarks stay unchanged.</p>
+      <div id="saved-plans" class="saved-grid"></div>
+    </section>
     <section class="section-card training-library" id="library-panel">
       <div class="title-row"><div><h2>Workout templates</h2><p>Full-body conditioning or focused strength days.</p></div><span class="pill">11 PLANS</span></div>
       <div class="focus-tabs" id="focus-tabs"><button class="focus-tab selected" data-focus="full">⚡ Full body</button><button class="focus-tab" data-focus="split">💪 Strength splits</button></div>
@@ -86,7 +95,7 @@ main{max-width:850px;padding:16px 18px 128px}.topbar{margin:0 0 17px}.version{fo
       <div class="minor-heading">Choose your workout <span id="template-count" class="tiny"></span></div>
       <div id="templates" class="template-grid"></div><div id="template-preview" class="template-preview hide"></div>
     </section>
-    <section class="section-card" id="saved-plans-panel"><div class="title-row"><div><h2>My saved routines</h2><p>Your personally edited versions.</p></div><button class="btn btn-small" id="saved-new">+ Save current</button></div><div id="saved-plans" class="saved-grid"></div></section>
+
   </div>
   <div id="panel-schedule" class="workspace-panel hide">
     <div class="page-heading"><p class="eyebrow">THE BIG PICTURE</p><h1>Your two-week rhythm.</h1><p>Four training days per week, with an optional fifth for full-body conditioning.</p></div>
@@ -546,7 +555,7 @@ $('focus-tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-f
 document.querySelectorAll('[data-week]').forEach(b=>b.addEventListener('click',()=>{week=Number(b.dataset.week);renderLibrary();}));
 $('library-panel').addEventListener('click',ev=>{const t=ev.target.closest('[data-template]');if(t){if(t.dataset.preview)renderPreview(t.dataset.template);else loadTemplate(t.dataset.template,t.dataset.slot);return;}if(ev.target.closest('[data-close-preview]')){$('template-preview').classList.add('hide');previewId=null;}});
 $('week-schedule').addEventListener('change',ev=>{const x=ev.target.dataset.check;if(x){checks[x]=ev.target.checked;persistChecks();renderSchedule();}});
-function showSaved(){$('saved-plans').innerHTML=mine.length?mine.map((m,i)=>`<div class="saved-row"><div><div class="saved-name">${esc(m.name||'Untitled')}</div><div class="saved-sub">${m.plan?.blocks?.length||0} blocks · saved ${esc(m.savedAt||'')}</div></div><div class="controls"><button class="btn btn-small btn-primary" data-mine-load="${i}">Load</button><button class="btn btn-small btn-danger" data-mine-delete="${i}">Delete</button></div></div>`).join(''):'<span class="tiny">No saved routines yet. Customize any template and tap “Save current plan.”</span>';}
+function showSaved(){$('saved-plans').innerHTML=mine.length?mine.map((m,i)=>`<div class="saved-row"><div><div class="saved-name">${esc(m.name||'Untitled')}</div><div class="saved-sub">${m.plan?.blocks?.length||0} blocks · saved ${esc(m.savedAt||'')}</div></div><div class="controls"><button class="btn btn-small btn-primary" data-mine-load="${i}">Load</button><button class="btn btn-small btn-danger" data-mine-delete="${i}">Delete</button></div></div>`).join(''):'<span class="tiny">No saved routines yet. Choose a template or add routines from a backup.</span>';}
 $('save-plan').addEventListener('click',()=>{const name=prompt('Save this workout as:',workout.name);if(name===null)return;const clean=name.trim().slice(0,80);if(!clean){alert('Enter a name for this routine.');return;}const existing=mine.findIndex(p=>p.name.toLowerCase()===clean.toLowerCase());if(existing>=0&&!confirm('Update the saved routine with that name?'))return;const record={name:clean,plan:JSON.parse(JSON.stringify({...workout,name:clean})),savedAt:new Date().toLocaleDateString()};if(existing>=0)mine[existing]=record;else mine.unshift(record);mine=mine.slice(0,60);storeMine();showSaved();});
 
 $('saved-new').addEventListener('click',()=>$('save-plan').click());
@@ -625,18 +634,80 @@ $('backup-everything').addEventListener('click',()=>{
  const href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=href;a.download='pace-all-data-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
 });
-$('restore-everything').addEventListener('click',()=>$('restore-all-file').click());
-$('restore-all-file').addEventListener('change',async ev=>{
- const file=ev.target.files?.[0];if(!file)return;
- try{
+// Import is additive. Full restore remains an explicit, separate operation.
+async function readBackup(file){
   if(file.size>2500000)throw Error('Backup too large');
   const incoming=JSON.parse(await file.text());
-  if(incoming?.format!=='pace-complete-backup'||incoming.version!==1)throw Error('Not a complete PACE backup');
+  if(incoming?.format!=='pace-complete-backup'||incoming.version!==1)throw Error('Select a complete PACE backup.');
   const current=normalize(incoming.current);
   if(!Array.isArray(incoming.saved)||incoming.saved.length>60||!incoming.saved.every(x=>typeof x?.name==='string'&&x.plan&&Array.isArray(x.plan.blocks)))throw Error('Invalid routine library');
   const restored=incoming.saved.map(x=>({name:x.name.slice(0,80),plan:normalize(x.plan),savedAt:String(x.savedAt||'').slice(0,30)}));
   const progress=incoming.checkins;
   if(!progress||typeof progress!=='object'||Array.isArray(progress)||Object.keys(progress).length>500)throw Error('Invalid training progress');
+  return {current,restored,progress};
+}
+
+function additionsFromBackup(existing,{current,restored}){
+  // IDs are regenerated on load. Compare the actual settings and exercise order.
+  const signature=plan=>JSON.stringify(normalize(plan),(key,value)=>
+    ['id','collapsed'].includes(key)?undefined:value);
+  const names=new Map(existing.map(record=>[record.name.toLowerCase(),signature(record.plan)]));
+  const additions=[];
+  const active={name:current.name,plan:current,savedAt:new Date().toLocaleDateString()};
+  for(const item of [...restored,active]){
+    if(!item.plan.blocks.some(b=>b.exercises.length))continue;
+    const base=item.name.trim()||item.plan.name.trim()||'Workout';
+    for(let i=1;i<=61;i++){
+      const suffix=i===1?'':' ('+i+')';
+      const name=base.slice(0,80-suffix.length)+suffix;
+      const key=name.toLowerCase();
+      const plan={...item.plan,name};
+      const id=signature(plan);
+      if(names.get(key)===id)break;
+      if(names.has(key))continue;
+      if(names.size>=60||existing.length+additions.length>=60)throw Error('These routines would exceed the 60-routine limit. Nothing was added.');
+      additions.push({...item,name,plan});
+      names.set(key,id);
+      break;
+    }
+  }
+  return additions;
+}
+function showRoutineLibrary(){
+  switchPanel('library');
+  $('saved-plans-panel').scrollIntoView({block:'start'});
+}
+$('add-backup').onclick=()=>$('add-backup-file').click();
+$('add-backup-file').addEventListener('change',async ev=>{
+  const file=ev.target.files?.[0];if(!file)return;
+  try{
+    const backup=await readBackup(file);
+    const before=localStorage.getItem(LIB);
+    const existing=before===null?[]:JSON.parse(before);
+    if(!Array.isArray(existing))throw Error('Cannot read your existing routines.');
+    const additions=additionsFromBackup(existing,backup);
+    if(!additions.length){
+      mine=existing;showSaved();showRoutineLibrary();
+      $('add-status').textContent='No new routines found. Your library is unchanged.';
+      return;
+    }
+    const list=additions.slice(0,5).map(item=>'• '+item.name).join('\n');
+    const extra=additions.length>5?'\n…and '+(additions.length-5)+' more':'';
+    if(!confirm('Add '+additions.length+' routine'+(additions.length===1?'':'s')+' to My saved routines?\n\n'+list+extra+'\n\nYour current workout, other routines and checkmarks will stay as they are.'))return;
+    if(localStorage.getItem(LIB)!==before)throw Error('Your library changed. Select the backup again.');
+    const merged=[...additions,...existing];
+    localStorage.setItem(LIB,JSON.stringify(merged));
+    mine=merged;
+    showSaved();showRoutineLibrary();
+    $('add-status').textContent='Added '+additions.length+' routine'+(additions.length===1?'':'s')+'. Tap Load to use one.';
+  }catch(e){alert('Could not add routines. '+e.message);}
+  finally{ev.target.value='';}
+});
+$('restore-everything').addEventListener('click',()=>$('restore-all-file').click());
+$('restore-all-file').addEventListener('change',async ev=>{
+ const file=ev.target.files?.[0];if(!file)return;
+ try{
+  const {current,restored,progress}=await readBackup(file);
   if(!confirm(`Restore your workout, ${restored.length} saved routines and your schedule checkmarks? This replaces the local PACE data on this device.`))return;
   workout=current;mine=restored;checks=progress;save();storeMine();persistChecks();render();showSaved();renderSchedule();switchPanel('workout');
   alert('Your PACE backup was restored.');
@@ -646,6 +717,7 @@ $('restore-all-file').addEventListener('change',async ev=>{
 renderLibrary();showSaved();
 
 render();save();
+if(location.hash==='#add-routines')showRoutineLibrary();
 })();
 
 </script>
